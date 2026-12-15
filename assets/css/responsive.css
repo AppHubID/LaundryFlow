@@ -1,0 +1,149 @@
+/* ============================================================
+   LaundryFlow — responsive.css
+   Penyesuaian layar: tablet, mobile, very small, reduced motion
+   ============================================================ */
+
+/* ---------- Tablet kecil / desktop sempit ≤ 1100px ---------- */
+@media (max-width: 1100px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .content-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Tablet & mobile ≤ 992px ---------- */
+@media (max-width: 992px) {
+    /* Sidebar off-canvas */
+    .sidebar {
+        transform: translateX(-100%);
+        box-shadow: none;
+    }
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 4px 0 24px rgba(8, 24, 51, .25);
+    }
+    .mobile-topbar { display: flex; }
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 18px 16px 32px;
+    }
+    .app-footer { margin-left: 0; }
+
+    /* Cegah zoom otomatis iOS pada input */
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+        font-size: 16px;
+    }
+}
+
+/* ---------- Mobile ≤ 640px ---------- */
+@media (max-width: 640px) {
+    body { font-size: 14.5px; }
+
+    .stat-grid { grid-template-columns: 1fr; gap: 12px; }
+    .stat-card { padding: 14px; }
+
+    .services-grid { grid-template-columns: 1fr; }
+    .ticket-preview-grid { grid-template-columns: 1fr; gap: 16px; }
+
+    .form-grid { grid-template-columns: 1fr; }
+    .form-field-full { grid-column: auto; }
+
+    .page-header { margin-bottom: 16px; }
+    .page-title { font-size: 20px; }
+    .page-subtitle { font-size: 13px; }
+
+    .card { padding: 14px 14px 16px; border-radius: 14px; }
+
+    .queue-next-card {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    .queue-next-value { font-size: 22px; }
+
+    .btn { padding: 11px 14px; font-size: 13px; }
+
+    .modal-card { padding: 20px 16px; border-radius: 16px; }
+    .modal-card h2 { font-size: 17px; }
+    .modal-actions .btn { min-width: 0; }
+
+    .price-estimate { padding: 12px 14px; }
+    .price-estimate-value { font-size: 18px; }
+
+    .recent-order-price, .order-row-price { font-size: 12px; }
+
+    .notfound-code { font-size: 52px; }
+    .notfound-card { padding: 26px 18px; border-radius: 18px; }
+    .notfound-actions { flex-direction: column; }
+    .notfound-actions .btn { width: 100%; }
+
+    .order-row { flex-wrap: wrap; }
+    .order-row-actions { margin-left: auto; }
+
+    /* Tabel harga → layout kartu di mobile */
+    .price-table { min-width: 0; }
+    .price-table thead { display: none; }
+    .price-table,
+    .price-table tbody,
+    .price-table tr,
+    .price-table td { display: block; width: 100%; }
+    .price-table tr {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 10px;
+    }
+    .price-table td {
+        border-bottom: none;
+        padding: 4px 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 13px;
+    }
+    .price-table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--text-500);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        flex-shrink: 0;
+    }
+    .price-table td.empty-state {
+        justify-content: center;
+        padding: 16px 4px;
+    }
+    .price-table td.empty-state::before { content: none; }
+}
+
+/* ---------- Very small ≤ 380px ---------- */
+@media (max-width: 380px) {
+    .main-content { padding: 14px 12px 28px; }
+    .stat-value { font-size: 18px; }
+    .queue-next-value { font-size: 20px; }
+    .mobile-brand span { font-size: 13px; }
+    .demo-pill { font-size: 9px; padding: 3px 6px; }
+    .card { padding: 12px 12px 14px; }
+    .btn { padding: 10px 12px; font-size: 12.5px; }
+    .icon-btn { width: 30px; height: 30px; }
+    .icon-btn svg { width: 14px; height: 14px; }
+    .stat-icon { width: 40px; height: 40px; }
+    .stat-icon svg { width: 19px; height: 19px; }
+    .notfound-code { font-size: 44px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
