@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a1f44">
+    <title>LaundryFlow — Kelola Pesanan Laundry, Lebih Praktis</title>
+    <meta name="description" content="LaundryFlow adalah demo aplikasi manajemen usaha laundry untuk mencatat pesanan, pelanggan, berat pakaian, jenis layanan, harga, tiket antrean, dan laporan. Dibuat oleh AppHub Nusantara.">
+    <meta name="author" content="AppHub Nusantara">
+    <meta name="keywords" content="laundry, aplikasi laundry, manajemen laundry, demo, AppHub Nusantara">
+
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="LaundryFlow — Kelola Pesanan Laundry, Lebih Praktis">
+    <meta property="og:description" content="Demo aplikasi manajemen laundry oleh AppHub Nusantara. Data bersifat simulasi dan tersimpan lokal di browser.">
+    <meta property="og:image" content="assets/img/og-image.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/watermark.css">
+    <link rel="stylesheet" href="assets/css/ticket.css">
+</head>
+<body>
+
+    <!-- Running notification -->
+    <div class="running-notif" aria-hidden="true">
+        <div class="running-notif-track">
+            <span>Website dibuat oleh AppHub Nusantara • Hanya Demo</span>
+            <span>Website dibuat oleh AppHub Nusantara • Hanya Demo</span>
+            <span>Website dibuat oleh AppHub Nusantara • Hanya Demo</span>
+            <span>Website dibuat oleh AppHub Nusantara • Hanya Demo</span>
+            <span>Website dibuat oleh AppHub Nusantara • Hanya Demo</span>
+            <span>Website dibuat oleh AppHub Nusantara • Hanya Demo</span>
+        </div>
+    </div>
+
+    <div class="app-shell">
+
+        <!-- ===================== SIDEBAR ===================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <img src="assets/img/logo.png" alt="LaundryFlow" class="brand-logo">
+                <div class="brand-text">
+                    <span class="brand-name">LaundryFlow</span>
+                    <span class="brand-tagline">Kelola Lebih Praktis</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" id="sidebarNav" aria-label="Navigasi utama">
+                <a href="#dashboard" class="nav-item" data-page="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#orders" class="nav-item" data-page="orders">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1V4a2 2 0 0 1 2-2z"></path><path d="M9 4h6"></path><path d="M8 12h8M8 16h8"></path></svg>
+                    <span>Pesanan</span>
+                </a>
+
+                <a href="#queue" class="nav-item" data-page="queue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                    <span>Antrean</span>
+                </a>
+
+                <a href="#customers" class="nav-item" data-page="customers">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    <span>Pelanggan</span>
+                </a>
+
+                <a href="#services" class="nav-item" data-page="services">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    <span>Layanan</span>
+                </a>
+
+                <a href="#pricing" class="nav-item" data-page="pricing">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    <span>Harga</span>
+                </a>
+
+                <a href="#ticket" class="nav-item" data-page="ticket">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z"></path><line x1="13" y1="7" x2="13" y2="17" stroke-dasharray="2 2"></line></svg>
+                    <span>Tiket &amp; Label</span>
+                </a>
+
+                <a href="#pickup" class="nav-item" data-page="pickup">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    <span>Pengambilan</span>
+                </a>
+
+                <a href="#payments" class="nav-item" data-page="payments">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                    <span>Pembayaran</span>
+                </a>
+
+                <a href="#reports" class="nav-item" data-page="reports">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span>Laporan</span>
+                </a>
+
+                <a href="#settings" class="nav-item" data-page="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <span>Pengaturan</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p class="apphub-credit">Dibuat oleh <a href="#" class="apphub-link" data-apphub>AppHub Nusantara</a></p>
+            </div>
+        </aside>
+
+        <!-- Overlay untuk sidebar mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- ===================== MOBILE TOPBAR ===================== -->
+        <header class="mobile-topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <div class="mobile-brand">
+                <img src="assets/img/logo.png" alt="LaundryFlow" class="brand-logo">
+                <span>LaundryFlow</span>
+            </div>
+            <span class="demo-pill">DEMO</span>
+        </header>
+
+        <!-- ===================== MAIN CONTENT ===================== -->
+        <main class="main-content" id="mainContent">
+
+            <!-- ============ DASHBOARD ============ -->
+            <section class="page-section" id="page-dashboard" data-page="dashboard">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Dashboard</h1>
+                        <p class="page-subtitle">Ringkasan aktivitas laundry — data simulasi demo</p>
+                    </div>
+                    <span class="demo-badge">DEMO</span>
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-cyan">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1V4a2 2 0 0 1 2-2z"></path><path d="M9 4h6"></path></svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Total Pesanan</span>
+                            <span class="stat-value" id="stat-orders">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-teal">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Total Berat (kg)</span>
+                            <span class="stat-value" id="stat-weight">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-gold">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Estimasi Pendapatan</span>
+                            <span class="stat-value" id="stat-revenue">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-navy">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Menunggu Diambil</span>
+                            <span class="stat-value" id="stat-pending">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3>Aktivitas Pesanan (7 Hari Terakhir)</h3>
+                            <span class="demo-tag">SIMULASI</span>
+                        </div>
+                        <div class="chart-wrap">
+                            <canvas id="dashboard-chart" height="220"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Statistik Layanan</h3>
+                        </div>
+                        <div id="service-stats-list" class="service-stats-list">
+                            <p class="empty-state">Belum ada data layanan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Pesanan Terbaru</h3>
+                        <span class="demo-tag">SIMULASI</span>
+                    </div>
+                    <div id="recent-orders-list" class="recent-orders-list">
+                        <p class="empty-state">Belum ada pesanan demo.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ PESANAN ============ -->
+            <section class="page-section" id="page-orders" data-page="orders" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Pesanan</h1>
+                        <p class="page-subtitle">Catat pesanan laundry baru (demo)</p>
+                    </div>
+                    <span class="demo-badge">DEMO</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Form Pesanan Baru</h3>
+                    </div>
+
+                    <form id="order-form" class="form-grid" novalidate>
+                        <div class="form-field">
+                            <label for="customer-name">Nama Pelanggan</label>
+                            <input type="text" id="customer-name" name="customerName" placeholder="Contoh: Budi Santoso" autocomplete="off" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="customer-phone">Nomor WhatsApp</label>
+                            <input type="tel" id="customer-phone" name="customerPhone" placeholder="Contoh: 081234567890" inputmode="tel" autocomplete="off" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="service-select">Jenis Layanan</label>
+                            <select id="service-select" name="serviceId" required>
+                                <option value="">— Pilih layanan —</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="weight-input">Berat Pakaian (kg)</label>
+                            <input type="number" id="weight-input" name="weight" placeholder="Contoh: 3.5" min="0.1" step="0.1" inputmode="decimal" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="order-date">Tanggal Penerimaan</label>
+                            <input type="date" id="order-date" name="orderDate" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="notes-input">Catatan Tambahan <span class="optional">(opsional)</span></label>
+                            <textarea id="notes-input" name="notes" rows="2" placeholder="Contoh: pisahkan pakaian putih"></textarea>
+                        </div>
+
+                        <div class="form-field form-field-full">
+                            <div class="price-estimate" id="estimated-price-display">
+                                <span class="price-estimate-label">Estimasi Total Harga</span>
+                                <span class="price-estimate-value" id="estimated-price-value">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions form-field-full">
+                            <button type="reset" class="btn btn-secondary" id="order-reset-btn">Reset</button>
+                            <button type="submit" class="btn btn-primary" id="submit-order-btn">Simpan Pesanan (Demo)</button>
+                        </div>
+                    </form>
+
+                    <p class="form-note">
+                        Data pesanan disimpan di LocalStorage browser Anda dan hanya tersedia di perangkat ini.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Daftar Pesanan Demo</h3>
+                        <span class="demo-tag">SIMULASI</span>
+                    </div>
+                    <div id="orders-list" class="orders-list">
+                        <p class="empty-state">Belum ada pesanan.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ ANTREAN ============ -->
+            <section class="page-section" id="page-queue" data-page="queue" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Antrean</h1>
+                        <p class="page-subtitle">Nomor antrean otomatis untuk setiap pesanan</p>
+                    </div>
+                    <span class="demo-badge">DEMO</span>
+                </div>
+
+                <div class="card queue-next-card">
+                    <div class="queue-next-info">
+                        <span class="queue-next-label">Nomor Antrean Berikutnya</span>
+                        <span class="queue-next-value" id="next-queue-number">LF-0001</span>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="generate-queue-btn">Buat Nomor Antrean</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Daftar Antrean Demo</h3>
+                        <span class="demo-tag">SIMULASI</span>
+                    </div>
+                    <div id="queue-list" class="queue-list">
+                        <p class="empty-state">Belum ada antrean.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ PELANGGAN ============ -->
+            <section class="page-section" id="page-customers" data-page="customers" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Pelanggan</h1>
+                        <p class="page-subtitle">Daftar pelanggan dan riwayat pesanan demo</p>
+                    </div>
+                    <span class="demo-badge">DEMO</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Data Pelanggan</h3>
+                        <span class="demo-tag">SIMULASI</span>
+                    </div>
+                    <div id="customers-list" class="customers-list">
+                        <p class="empty-state">Belum ada data pelanggan.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ LAYANAN ============ -->
+            <section class="page-section" id="page-services" data-page="services" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Layanan</h1>
+                        <p class="page-subtitle">Contoh jenis layanan laundry (simulasi)</p>
+                    </div>
+                    <span class="demo-badge">DEMO</span>
+                </div>
+
+                <div id="services-grid" class="services-grid">
+                    <p class="empty-state">Memuat layanan...</p>
+                </div>
+            </section>
+
+            <!-- ============ HARGA ============ -->
+            <section class="page-section" id="page-pricing" data-page="pricing" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Harga</h1>
+                        <p class="page-subtitle">Daftar harga layanan (contoh simulasi)</p>
+                    </div>
+                    <span class="demo-badge">DEMO</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Daftar Harga Simulasi</h3>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="price-table" id="pricing-table">
+                            <thead>
+                                <tr>
+                                    <th>Layanan</th>
+                                    <th>Satuan</th>
+                                    <th>Harga Simulasi</th>
+                                    <th>Keterangan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pricing-table-body">
+                                <tr><td colspan="4" class="empty-state">Memuat daftar harga...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="form-note" id="pricing-note">
+                        Nilai harga di atas merupakan harga simulasi untuk demo dan bukan penawaran harga resmi.
+                        Harga yang tersimpan dalam daftar harga demo tidak dijamin tersimpan permanen.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ============ TIKET & LABEL ============ -->
+            <section class="page-section" id="page-ticket" data-page="ticket" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Tiket &amp; Label</h1>
+                        <p class="page-subtitle">Pratinjau tiket pelanggan dan label internal laundry</p>
+                    </div>
+                    <span class="demo-badge">DEMO</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Pilih Pesanan</h3>
+                    </div>
+                    <div class="form-field">
+                        <label for="ticket-order-select">Pesanan</label>
+                        <select id="ticket-order-select">
+                            <option value="">— Pilih pesanan —</option>
+                        </select>
+                    </div>
+                    <p class="form-note">
+                        Versi demo: tiket dan label hanya berupa pratinjau. Tidak tersedia fungsi cetak,
+                        unduh PDF, atau ekspor tiket.
+                    </p>
+                </div>
+
+                <div class="ticket-preview-grid">
+                    <div class="card ticket-preview-card">
+                        <div class="card-header">
+                            <h3>Tiket Pelanggan (Pratinjau)</h3>
+                        </div>
+                        <div id="ticket-preview" class="ticket-preview-area">
+                            <p class="empty-state">Pilih pesanan untuk melihat pratinjau tiket.</p>
+                        </div>
+                    </div>
+
+                    <div class="card ticket-preview-card">
+                        <div class="card-header">
+                            <h3>Label Internal Laundry (Pratinjau)</h3>
+                        </div>
+                        <div id="label-preview" class="label-preview-area">
+                            <p class="empty-state">Pilih pesanan untuk melihat pratinjau label.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ PENGAMBILAN ============ -->
+            <section class="page-section" id="page-pickup" data-page="pickup" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Pengambilan</h1>
+                        <p class="page-subtitle">Simulasi pencarian pesanan menggunakan nomor antrean</p>
+                    </div>
+                    <span class="demo-badge">DEMO</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Cari Pesanan</h3>
+                    </div>
+
+                    <form id="pickup-form" class="form-grid" novalidate>
+                        <div class="form-field form-field-full">
+                            <label for="pickup-queue-input">Nomor Antrean</label>
+                            <input type="text" id="pickup-queue-input" name="queueNumber" placeholder="Contoh: LF-0001" autocomplete="off" required>
+                        </div>
+                        <div class="form-actions form-field-full">
+                            <button type="submit" class="btn btn-primary" id="pickup-search-btn">Cari (Simulasi)</button>
+                        </div>
+                    </form>
+
+                    <p class="form-note">
+                        HANYA CONTOH / SIMULASI DEMO. Hasil pencarian tidak mengonfirmasi bahwa cucian
+                        sudah benar-benar diambil.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Hasil Pencarian</h3>
+                        <span class="demo-tag">SIMULASI</span>
+                    </div>
+                    <div id="pickup-result" class="pickup-result">
+                        <p class="empty-state">Belum ada pencarian.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ PEMBAYARAN ============ -->
+            <section class="page-section" id="page-payments" data-page="payments" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Pembayaran</h1>
+                        <p class="page-subtitle">Pratinjau fitur pembayaran (terkunci)</p>
+                    </div>
+                    <span class="demo-badge">DEMO</span>
+                </div>
+
+                <div class="card locked-card" id="payment-locked">
+                    <div class="locked-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </div>
+                    <h3>Fitur Pembayaran Terkunci</h3>
+                    <p>
+                        Fitur pembayaran lengkap belum tersedia pada versi demo LaundryFlow.
+                        Tidak ada transaksi pembayaran sungguhan, integrasi payment gateway,
+                        atau klaim pembayaran yang berhasil di dalam demo ini.
+                    </p>
+                    <span class="locked-badge">TERKUNCI</span>
+                </div>
+            </section>
+
+            <!-- ============ LAPORAN ============ -->
+            <section class="page-section" id="page-reports" data-page="reports" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Laporan</h1>
+                        <p class="page-subtitle">Contoh laporan aktivitas laundry (data simulasi)</p>
+                    </div>
+                    <span class="demo-badge">DEMO</span>
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-cyan">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1V4a2 2 0 0 1 2-2z"></path></svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Jumlah Pesanan</span>
+                            <span class="stat-value" id="report-orders">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-teal">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Total Berat (kg)</span>
+                            <span class="stat-value" id="report-weight">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-gold">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Estimasi Pendapatan</span>
+                            <span class="stat-value" id="report-revenue">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Ringkasan Jenis Layanan</h3>
+                        <span class="demo-tag">SIMULASI</span>
+                    </div>
+                    <div id="report-service-summary" class="report-service-summary">
+                        <p class="empty-state">Belum ada data layanan.</p>
+                    </div>
+                </div>
+
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h3>Grafik Aktivitas Pesanan</h3>
+                        <span class="demo-tag">SIMULASI</span>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="report-chart" height="220"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ PENGATURAN ============ -->
+            <section class="page-section" id="page-settings" data-page="settings" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Pengaturan</h1>
+                        <p class="page-subtitle">Informasi usaha laundry dan pengaturan dasar aplikasi</p>
+                    </div>
+                    <span class="demo-badge">DEMO</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Informasi Usaha Laundry</h3>
+                    </div>
+
+                    <form id="settings-form" class="form-grid" novalidate>
+                        <div class="form-field form-field-full">
+                            <label for="shop-name">Nama Usaha</label>
+                            <input type="text" id="shop-name" name="shopName" placeholder="Contoh: Laundry Bersih Jaya" autocomplete="off">
+                        </div>
+
+                        <div class="form-field form-field-full">
+                            <label for="shop-address">Alamat Usaha</label>
+                            <textarea id="shop-address" name="shopAddress" rows="2" placeholder="Contoh: Jl. Melati No. 10"></textarea>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="shop-phone">Nomor WhatsApp Usaha</label>
+                            <input type="tel" id="shop-phone" name="shopPhone" placeholder="Contoh: 081234567890" inputmode="tel" autocomplete="off">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="shop-currency">Mata Uang</label>
+                            <select id="shop-currency" name="shopCurrency">
+                                <option value="IDR">IDR (Rupiah)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-actions form-field-full">
+                            <button type="submit" class="btn btn-primary" id="settings-save-btn">Simpan Pengaturan</button>
+                        </div>
+                    </form>
+
+                    <p class="form-note">
+                        Pengaturan disimpan di LocalStorage browser Anda. Data hanya tersedia di perangkat
+                        yang digunakan dan bukan penyimpanan cloud.
+                    </p>
+                </div>
+
+                <div class="card danger-card">
+                    <div class="card-header">
+                        <h3>Hapus Data Demo</h3>
+                    </div>
+                    <p class="form-note">
+                        Menghapus seluruh data demo (pesanan, antrean, pelanggan, pengaturan) yang tersimpan
+                        di LocalStorage browser perangkat ini. Tindakan ini tidak dapat dibatalkan.
+                    </p>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-danger" id="reset-data-btn">Hapus Semua Data Demo</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="app-footer">
+        <p>Website dibuat oleh <a href="#" class="apphub-link" data-apphub>AppHub Nusantara</a></p>
+    </footer>
+
+    <!-- ===================== WELCOME MODAL ===================== -->
+    <div class="modal-overlay" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" hidden>
+        <div class="modal-card">
+            <h2 id="welcomeTitle">Selamat Datang di LaundryFlow</h2>
+            <p>
+                LaundryFlow merupakan demo aplikasi manajemen laundry yang dibuat oleh AppHub Nusantara.
+            </p>
+            <p>
+                Website ini hanya menggunakan penyimpanan lokal browser. Data, transaksi, tiket, dan
+                laporan yang ditampilkan merupakan simulasi.
+            </p>
+            <button type="button" class="btn btn-primary btn-block" id="welcomeCloseBtn">Mulai Demo</button>
+        </div>
+    </div>
+
+    <!-- ===================== APPHUB MODAL ===================== -->
+    <div class="modal-overlay" id="apphubModal" role="dialog" aria-modal="true" aria-labelledby="apphubTitle" hidden>
+        <div class="modal-card">
+            <h2 id="apphubTitle">AppHub Nusantara</h2>
+            <p>
+                Ingin membuat website seperti ini atau punya ide website yang lain?
+                Hubungi AppHub Nusantara untuk konsultasi.
+            </p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="apphubCloseBtn">Tutup</button>
+                <a href="https://wa.me/6288970200455" target="_blank" rel="noopener" class="btn btn-primary">Hubungi via WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/protection.js"></script>
+    <script src="assets/js/queue.js"></script>
+    <script src="assets/js/services.js"></script>
+    <script src="assets/js/pricing.js"></script>
+    <script src="assets/js/customers.js"></script>
+    <script src="assets/js/orders.js"></script>
+    <script src="assets/js/ticket.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script src="assets/js/pickup.js"></script>
+    <script src="assets/js/payments.js"></script>
+    <script src="assets/js/reports.js"></script>
+    <script src="assets/js/settings.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
